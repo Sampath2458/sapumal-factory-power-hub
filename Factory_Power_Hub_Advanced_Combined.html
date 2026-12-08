@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Factory Power Hub – Advanced Edition</title>
+<meta name="theme-color" content="#102b50">
+<meta name="description" content="Factory electrical power status and distribution hub by Engineering Maintenance Department.">
+<meta name="claude:search" content="Live factory power distribution status app for phones and display screens. Engineering updates supply source, faults and maintenance; every department sees its own power status, the supply path and announcements instantly. Animated single-line diagram with TV display mode.">
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#1f3864;--mut:#5a6a85;--box:#2e75b6;--dead:#9aa3b2;--ok:#2e9e5b;--warn:#f0a500;--bad:#d32f2f;--flow:#ffc000;--line:#cfd6e2;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2e;--card:#18263f;--ink:#e8eef9;--mut:#9fb0cc;--line:#32445f;--dead:#5b6679}}
+:root[data-theme="dark"]{--bg:#0f1a2e;--card:#18263f;--ink:#e8eef9;--mut:#9fb0cc;--line:#32445f;--dead:#5b6679}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,Arial,sans-serif}
+body{padding-top:env(safe-area-inset-top,0px);padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+header{background:linear-gradient(115deg,#102b50,#1d4e83 65%,#087e9b);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:8px;position:sticky;top:0;z-index:5;box-shadow:0 5px 22px #071a3030}
+header h1{margin:0;font-size:17px}header small{color:#cfe0f7;font-size:11px}
+.pill{font-size:11px;padding:4px 8px;border-radius:12px;background:#ffffff26;white-space:nowrap}
+button{font:inherit;font-size:14px;padding:10px 14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;cursor:pointer;min-height:42px}
+button.on{background:#2e75b6;color:#fff;border-color:#2e75b6}button.pri{background:#1f3864;color:#fff}
+header button{min-height:34px;padding:4px 10px}
+.ann{margin:10px 12px 0;padding:12px;border-radius:12px;background:#fff3cd;color:#5c4400;font-weight:600;border:1px solid #f0c040}
+main{padding:12px 14px;max-width:1500px;margin:auto}
+.hero{position:relative;overflow:hidden;margin:12px 14px 0;padding:20px;border-radius:20px;color:#fff;background:radial-gradient(circle at 90% 15%,#20c5d855,transparent 32%),linear-gradient(120deg,#102b50,#174b78 68%,#087e91);box-shadow:0 12px 30px #102b5028}
+.hero:after{content:"⚡";position:absolute;right:18px;bottom:-34px;font-size:150px;opacity:.09;transform:rotate(-12deg);pointer-events:none}
+.hero .eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:#9fe9f1}.hero h2{font-size:clamp(25px,5vw,42px);margin:6px 0 4px;line-height:1.08}.hero p{margin:5px 0;color:#d7e9f8;font-size:13px}.hero .credit{margin-top:14px;font-weight:700;color:#fff}.hero-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px;position:relative;z-index:1}.hero-stat{background:#ffffff16;border:1px solid #ffffff25;border-radius:12px;padding:10px;backdrop-filter:blur(8px)}.hero-stat small{display:block;color:#c4d9ed;font-size:10px;letter-spacing:.7px}.hero-stat strong{display:block;font-size:15px;margin-top:3px}.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5cf0a3;box-shadow:0 0 0 4px #5cf0a322;margin-right:6px;animation:pulse 1.8s infinite}@keyframes pulse{50%{box-shadow:0 0 0 8px #5cf0a300}}
+.photo-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 14px}.photo-tile{height:105px;position:relative;overflow:hidden;border-radius:13px;background:#173b60}.photo-tile img{width:100%;height:100%;object-fit:cover;opacity:.72;display:block}.photo-tile span{position:absolute;left:9px;bottom:8px;color:#fff;font-size:11px;font-weight:800;text-shadow:0 1px 5px #000;letter-spacing:.3px}
+.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:12px 0}.summary{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px;min-width:0}.summary small{display:block;color:var(--mut);font-size:10px}.summary b{font-size:17px;display:block;margin-top:3px}.summary .sicon{float:right;font-size:19px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 2px 8px}.section-head h3{font-size:15px;margin:0}.signature{margin:12px 14px 80px;text-align:center;color:var(--mut);font-size:11px}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#d9f7e8;color:#087044;font-weight:800;font-size:10px}
+@media(max-width:600px){.hero{margin:9px 10px 0;padding:16px}.photo-strip{margin:10px;gap:6px}.photo-tile{height:82px}.photo-tile span{font-size:9px;left:6px}.hero-grid{gap:6px}.hero-stat{padding:8px 6px}.hero-stat strong{font-size:12px}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.summary{padding:9px}.summary b{font-size:16px}main{padding:10px}.signature{margin-bottom:80px}}
+@media(min-width:900px){.photo-tile{height:145px}.hero{margin-left:auto;margin-right:auto;max-width:1472px}.photo-strip{max-width:1472px;margin-left:auto;margin-right:auto}}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+
+.headcall{display:inline-flex;align-items:center;text-decoration:none;color:#fff;background:#16834b;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap}
+.reportbox{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:14px;margin:12px 0}.reportbox h3{margin:0 0 5px}.reportbox p{font-size:13px;color:var(--mut);margin:4px 0 12px}.reportbox label{display:block;font-size:13px;font-weight:650;margin:9px 0 5px}.reportbox .send{width:100%;background:#16834b;color:white;border:0;font-weight:700;margin-top:10px}.report-actions{display:flex;gap:8px;flex-wrap:wrap}.report-actions a{flex:1;text-align:center;text-decoration:none;border-radius:10px;padding:11px;color:white;background:#16834b;font-weight:700}.report-actions a.call{background:#1f3864}
+.admin-shade[hidden]{display:none!important}.admin-shade{position:fixed;inset:0;background:#071326b8;display:grid;place-items:center;padding:18px;z-index:30}.admin-box{width:min(100%,390px);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 18px 60px #0005}.admin-box h2{margin:0 0 6px;font-size:21px}.admin-box p{color:var(--mut);font-size:13px}.admin-box .row{margin-top:12px}.admin-box button{flex:1}.admin-error{color:#c62828!important;min-height:18px}
+@media(max-width:480px){header{padding:10px}header h1{font-size:15px}header small{font-size:10px}.headcall{display:none}header button{font-size:12px;padding:4px 7px}}
+
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:8px}.tools button{min-height:34px;padding:4px 12px}
+.dia{overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}svg{display:block;width:100%;min-width:760px;height:auto;touch-action:pan-x pan-y}
+@media(min-width:900px){svg{width:100%;min-width:0}}
+.node rect{fill:var(--box);stroke:#1f3864;stroke-width:1.2;cursor:pointer}.node text{fill:#fff;font-size:9.5px;pointer-events:none}.node .t{font-weight:bold;font-size:10px}
+.node .ic{font-size:17px}.node .bdg{font-size:13px}
+.node.dead rect{fill:var(--dead)}.node.fault rect{fill:var(--bad);stroke:#fff;stroke-width:2.5}.node.maint rect{fill:var(--warn);stroke:#fff;stroke-width:2.5}.node.maint text{fill:#3a2a00}
+.node.live rect{fill:var(--box);animation:glow 2.6s ease-in-out infinite}.node.sel rect{stroke:#ffc000;stroke-width:3.5}
+@keyframes glow{50%{filter:brightness(1.25)}}
+.lk{fill:none;stroke:var(--line);stroke-width:3}.fl{fill:none;stroke:var(--flow);stroke-width:3;stroke-dasharray:6 10;stroke-linecap:round;animation:flow 1.1s linear infinite}.fl.off{display:none}
+@keyframes flow{to{stroke-dashoffset:-16}}@media(prefers-reduced-motion:reduce){.fl,.node.live rect{animation:none}}
+.iss{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}.iss:last-child{border:0}
+.big{border-radius:16px;padding:18px;text-align:center;color:#fff}.big .e{font-size:54px}.big h2{margin:6px 0;font-size:22px}.big p{margin:4px 0;font-size:14px}
+.big.ok{background:var(--ok)}.big.off{background:var(--bad)}.big.maint{background:var(--warn);color:#3a2a00}.big.idle{background:var(--dead)}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px}.chip{padding:6px 10px;border-radius:20px;font-size:12px;background:var(--ok);color:#fff}.chip.dead{background:var(--dead)}.chip.bad{background:var(--bad)}.chip.maint{background:var(--warn);color:#3a2a00}
+select,input,textarea{font:inherit;font-size:15px;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.row>*{flex:1 1 120px}
+.lr{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}.lr span{flex:1;font-size:14px}.lr select{width:150px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:6}
+nav button{flex:1;border:0;border-radius:0;background:none;font-size:12px;padding:8px 2px;min-height:56px}nav button.on{color:#2e75b6;font-weight:bold;background:none}nav button span{display:block;font-size:22px}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:80vh;overflow:auto;background:var(--card);border-radius:18px 18px 0 0;box-shadow:0 -6px 24px #0005;padding:16px 16px calc(20px + env(safe-area-inset-bottom,0px));z-index:9}
+.sheet h3{margin:0 0 6px}.sheet p{margin:5px 0;color:var(--mut);font-size:14px}.x{float:right;min-height:34px;padding:2px 12px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;background:#1f3864;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;z-index:20;display:none}
+body.tv nav,body.tv .tools,body.tv #v-dept,body.tv #v-eng{display:none!important}body.tv{padding-bottom:10px}body.tv svg{width:100%}
+small.m{color:var(--mut)}
+</style></head><body>
+<header><div><h1>⚡ FACTORY POWER HUB</h1><small id="upd">ADVANCED EDITION · Engineering (Maintenance)</small></div><div style="display:flex;gap:6px;align-items:center"><span id="live" class="pill">⏳ connecting…</span><a class="headcall" href="tel:0773423050" aria-label="Call maintenance supervisor">📞 Call</a><button id="adminOpen" title="Admin login">🔐 Admin</button><button id="theme" title="Toggle light / dark theme" aria-label="Toggle theme">🌙</button><button id="tv" title="Display mode">📺</button></div></header>
+<div class="hero">
+ <div class="eyebrow">FACTORY POWER HUB <span class="tag">ADVANCED EDITION</span></div>
+ <h2>Electrical Power Status</h2>
+ <p>Live distribution overview · Factory electrical infrastructure</p>
+ <p class="credit">Project Initiated by Sampath Sena</p>
+ <p>Engineering (Maintenance) Department</p>
+ <div class="hero-grid">
+  <div class="hero-stat"><small>POWER SOURCE</small><strong id="hero-source">UTILITY</strong></div>
+  <div class="hero-stat"><small>FACTORY STATUS</small><strong id="hero-status"><i class="live-dot"></i>NORMAL</strong></div>
+  <div class="hero-stat"><small>DISPLAY MODE</small><strong>LIVE MONITOR</strong></div>
+ </div>
+</div>
+<div class="photo-strip" aria-label="Factory equipment illustrations">
+ <div class="photo-tile"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=75" alt="Electrical power infrastructure" onerror="this.style.display='none'"><span>⚡ POWER INFRASTRUCTURE</span></div>
+ <div class="photo-tile"><img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=600&q=75" alt="Industrial engineering" onerror="this.style.display='none'"><span>🏭 INDUSTRIAL SYSTEMS</span></div>
+ <div class="photo-tile"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=75" alt="Electrical control equipment" onerror="this.style.display='none'"><span>🛠️ CONTROL & MAINTENANCE</span></div>
+</div>
+<div id="ann" class="ann" hidden></div>
+<main>
+<div class="summary-grid" aria-label="Power overview">
+ <div class="summary"><span class="sicon">🏢</span><small>POWER BLOCKS</small><b id="sum-total">—</b></div>
+ <div class="summary"><span class="sicon">⚡</span><small>ENERGISED</small><b id="sum-live">—</b></div>
+ <div class="summary"><span class="sicon">🛠️</span><small>MAINTENANCE</small><b id="sum-maint">—</b></div>
+ <div class="summary"><span class="sicon">🚨</span><small>FAULTS</small><b id="sum-fault">—</b></div>
+</div>
+<section id="v-map"><div class="tools"><button id="zi">🔍＋</button><button id="zo">🔍－</button><small class="m">Tap any block for details</small></div>
+<div class="dia"><svg id="svg" viewBox="0 0 1000 650" role="img" aria-label="Factory power distribution diagram"></svg></div>
+<div class="section-head"><h3>⚡ Animated power distribution</h3><small class="m">Tap a block for details</small></div>
+<div class="card" style="margin-top:10px"><b>📋 Active issues</b><div id="iss"></div></div>
+<section class="reportbox" id="faultReport"><h3>📝 Report an electrical / power issue</h3><p>Send a fault or maintenance request directly to the Maintenance Supervisor.</p>
+<label for="reportDept">Department / Location</label><select id="reportDept"><option value="">Select location</option></select>
+<label for="reportType">Report type</label><select id="reportType"><option>Power failure</option><option>Electrical fault</option><option>Equipment breakdown</option><option>Planned maintenance request</option><option>Safety concern</option><option>Other</option></select>
+<label for="reportUrgency">Priority</label><select id="reportUrgency"><option>Normal</option><option>Urgent</option><option>Critical – immediate attention</option></select>
+<label for="reportDetails">Issue details</label><textarea id="reportDetails" rows="3" placeholder="Describe the fault, affected equipment and any observations..."></textarea>
+<div class="report-actions"><a href="tel:0773423050" class="call">📞 Call Kamal Niros</a></div>
+<button class="send" id="sendReport">📲 Send report to Maintenance Supervisor</button>
+<small class="m">Supervisor: Kamal Niros · 0773423050</small></section>
+
+<div class="card"><small class="m">🟦 energised &nbsp;⬜ no power &nbsp;🟨 planned maintenance &nbsp;🟥 fault &nbsp;·&nbsp; Ratings are indicative and verified by Engineering. Live-equipment work only by authorised, competent persons.</small></div></section>
+<section id="v-dept" hidden><div class="card"><b>🏭 Choose your department / block</b><select id="dsel"></select></div><div id="dcard"></div></section>
+<section id="v-eng" hidden><div id="engbody"></div></section>
+</main>
+<div class="signature">FACTORY POWER HUB · Advanced Edition<br>Designed for Engineering (Maintenance) Department · Project Initiated by Sampath Sena<br><small>Indicative status display only — verify all electrical conditions using approved instruments and site procedures.</small></div>
+<nav><button data-v="map" class="on"><span>🗺️</span>Diagram</button><button data-v="dept"><span>🏭</span>My Dept</button><button data-v="eng" id="engtab"><span>🛠️</span>Engineer</button></nav>
+<div id="sheet" class="sheet" hidden></div><div id="toast"></div>
+<div id="adminLogin" class="admin-shade" hidden><div class="admin-box" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+<h2 id="adminTitle">🔐 Admin Login</h2><p>Factory Power Hub · Sampath (Administrator)</p><label for="adminPassword">Admin password</label>
+<input id="adminPassword" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter admin password">
+<p id="adminError" class="admin-error" aria-live="polite"></p><div class="row"><button id="adminCancel">Cancel</button><button id="adminLoginBtn" class="pri">Login</button></div></div></div>
+<script>
+const N=[['tr','TRANSFORMER',440,8,150,['250 kW as drawn','(verify kVA / kW)'],null],['cm','CHANGEOVER MDB',440,100,150,['150 kW (verify)','2 generators'],'tr'],
+['h1','HOUSE 01',325,100,95,['1 phase','30A domestic'],'cm'],['h2','HOUSE 02',220,100,95,['1 phase','30A domestic'],'cm'],['h3','HOUSE 03',115,100,95,['1 phase','30A domestic'],'cm'],['h4','HOUSE 04',10,100,95,['3 phase solar','30A'],'cm'],
+['sec','SECURITY ROOM',640,100,100,['13A'],'cm'],['atm','ATM',770,100,90,['13A'],'cm'],['md','MDB',440,230,150,['150 kW (verify)','2 generators'],'cm'],
+['pk','PACKING / STORE / CARPENTRY',10,175,190,['Compressor','18*3 A'],'md'],['sc','SCREW COMPRESSOR',10,255,150,['3 phase','24*3 A'],'md'],['dbl','DB',330,232,40,[],'md'],
+['gar','GARAGE',600,300,110,['13*3 A','Compressor'],'md'],['cup','CUP SAMBRANI',890,100,100,['3 phase','10*3 A'],'md'],
+['pr','PRINTING UNIT',730,175,190,['3 phase 35*3 A','SORD 6A*3P','KORD 4A*3P','SORDZ UV 10A*3P','Flat bed 6A*3P','Cylinder die 6A*3P','Pasting machine 6A*3P','Polar board cutter 17A*3P'],'md'],
+['bb','BUS BAR',440,380,150,['150 kW (verify)','2 generators'],'md'],['sa','SAMBRANI',10,350,190,['3 phase 13*3 A','7 packing machines','100HP motor (verify A)'],'bb'],
+['dbr','DB',620,380,40,[],'bb'],['ins','INCENSE STICK',690,350,175,['60 machines (4A*60)','35*3 A','Compressor (8 bar)','Dryer 02','Dehumidifier'],'dbr'],
+['mx','MIXING',880,360,110,['100HP motor','3 phase','50*3 A'],'dbr'],['wx','WAX',830,480,120,['50*3 A','Dryer 02'],'dbr'],['dbb','DB',470,480,40,[],'bb'],
+['c2','CHARCOAL 02',150,540,140,['3 phase','30*3 A','40HP motor'],'dbb'],['c1','CHARCOAL 01',320,575,140,['3 phase','14*3 A motor'],'dbb'],['en','ENGINEERING DEPT',540,575,170,['3 phase','30A domestic'],'dbb']];
+const IC={tr:'🏭',cm:'🔄',md:'🎛️',bb:'🚌',dbl:'🗄️',dbr:'🗄️',dbb:'🗄️',h1:'🏠',h2:'🏠',h3:'🏠',h4:'☀️',sec:'🛡️',atm:'🏧',pk:'📦',sc:'🌀',gar:'🚗',cup:'🥣',pr:'🖨️',sa:'💨',ins:'🌿',mx:'🧪',wx:'🕯️',c1:'⬛',c2:'⬛',en:'🔧'};
+const M={};N.forEach(a=>M[a[0]]={id:a[0],t:a[1],x:a[2],y:a[3],w:a[4],l:a[5],p:a[6],h:(a[5].length?24+a[5].length*11:55)+18});
+const nice=n=>n.t==='DB'?'DB ('+(n.p?M[n.p].t.toLowerCase():'')+')':n.t.charAt(0)+n.t.slice(1).toLowerCase();
+const $=i=>document.getElementById(i),ns='http://www.w3.org/2000/svg';
+function el(tag,cls,txt,parent){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;if(parent)parent.appendChild(e);return e}
+let NS={},CFG={src:'util',ann:''},db=null,canEdit=false,hostCanEdit=false,adminUnlocked=false,sel=null,mine=null,zoom=1,view='map',got=false;
+try{mine=localStorage.getItem('dept')}catch(e){}
+const own=id=>(NS[id]&&NS[id].s)||'ok',SRC={util:'Utility via transformer',g1:'GEN-01',g2:'GEN-02',off:'No supply'};
+let memo={};
+function st(id){if(id in memo)return memo[id];const n=M[id],src=CFG.src||'util';let r;
+ if(src==='off')r={on:false,cause:'src'};
+ else if(id==='tr')r=src!=='util'?{on:false,cause:'src'}:own(id)==='ok'?{on:true}:{on:false,cause:id};
+ else{let p={on:true};if(id==='cm'){if(src==='util')p=st('tr')}else p=st(n.p);
+  r=!p.on?{on:false,cause:p.cause}:own(id)==='ok'?{on:true}:{on:false,cause:id}}
+ return memo[id]=r}
+const SI={ok:'✅',maint:'🛠️',fault:'🔥'},SN={ok:'Normal',maint:'Planned maintenance',fault:'Fault'};
+// ---- diagram
+const svg=$('svg');const E=(n,a,p)=>{const e=document.createElementNS(ns,n);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+function edge(n,tx,ty){const cx=n.x+n.w/2,cy=n.y+n.h/2,dx=tx-cx,dy=ty-cy,s=Math.min(dx?Math.abs(n.w/2/dx):1e9,dy?Math.abs(n.h/2/dy):1e9);return[cx+dx*s,cy+dy*s]}
+const lk=[];Object.values(M).forEach(n=>{if(!n.p)return;const a=M[n.p],[x1,y1]=edge(a,n.x+n.w/2,n.y+n.h/2),[x2,y2]=edge(n,a.x+a.w/2,a.y+a.h/2),d=`M${x1} ${y1}L${x2} ${y2}`;E('path',{d,class:'lk'});lk.push([n.id,E('path',{d,class:'fl'})])});
+const srcT=E('text',{x:600,y:40,fill:'currentColor','font-size':12,'font-weight':'bold'});
+// Clear branch labels: every listed load has its own outgoing feeder from the changeover MDB.
+const branchLabel=(x,y,text)=>{const t=E('text',{x,y,fill:'currentColor','font-size':11,'font-weight':'bold','text-anchor':'middle'});t.textContent=text};
+branchLabel(220,82,'HOUSE 01–04 · INDIVIDUAL FEEDERS');
+branchLabel(710,82,'SECURITY ROOM + ATM · SEPARATE FEEDERS');
+Object.values(M).forEach(n=>{n.g=E('g',{class:'node'});E('rect',{x:n.x,y:n.y,width:n.w,height:n.h,rx:6},n.g);E('title',{},n.g).textContent=(IC[n.id]||'')+' '+n.t;
+ E('text',{x:n.x+n.w/2,y:n.y+17,'text-anchor':'middle',class:'ic'},n.g).textContent=IC[n.id];n.b=E('text',{x:n.x+n.w-4,y:n.y+13,'text-anchor':'end',class:'bdg'},n.g);
+ E('text',{x:n.x+n.w/2,y:n.y+(n.l.length?31:n.h/2+14),'text-anchor':'middle',class:'t'},n.g).textContent=n.t;
+ n.l.forEach((s,i)=>{E('text',{x:n.x+n.w/2,y:n.y+44+i*11,'text-anchor':'middle'},n.g).textContent=s});
+ n.g.addEventListener('click',()=>{sel=n.id;openSheet()})});
+// ---- render
+function render(){memo={};let off=0,liveCount=0,maintCount=0,faultCount=0;
+ Object.values(M).forEach(n=>{const o=own(n.id),s=st(n.id);if(!s.on)off++;else liveCount++;if(o==='maint')maintCount++;if(o==='fault')faultCount++;
+  n.g.setAttribute('class','node '+(o==='fault'?'fault':o==='maint'?'maint':s.on?'live':'dead')+(sel===n.id?' sel':''));
+  n.b.textContent=o==='fault'?'🔥':o==='maint'?'🛠️':s.on?'⚡':'⛔'});
+ lk.forEach(([id,p])=>p.setAttribute('class','fl'+(st(id).on?'':' off')));
+ $('sum-total').textContent=Object.keys(M).length;$('sum-live').textContent=liveCount;$('sum-maint').textContent=maintCount;$('sum-fault').textContent=faultCount;
+ $('hero-source').textContent=({util:'UTILITY',g1:'GENERATOR 01',g2:'GENERATOR 02',off:'NO SUPPLY'})[CFG.src||'util'];
+ $('hero-status').innerHTML=(faultCount?'🚨 FAULT ALERT':maintCount?'🟡 MAINTENANCE':off?'⚠️ CHECK SUPPLY':'<i class="live-dot"></i>NORMAL');
+ srcT.textContent='🔌 Supply: '+(SRC[CFG.src||'util']);
+ const a=$('ann');a.hidden=!CFG.ann;a.textContent=CFG.ann?'📢 '+CFG.ann:'';
+ if(CFG.at)$('upd').textContent='Engineering Department · updated '+new Date(CFG.at).toLocaleString([], {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+ const box=$('iss');box.textContent='';let n=0;
+ if((CFG.src||'util')!=='util'){n++;const r=el('div','iss','',box);el('span',null,CFG.src==='off'?'⛔':'🔋',r);el('span',null,CFG.src==='off'?'No supply source selected – whole factory without power':'Running on '+SRC[CFG.src]+' (utility bypassed)',r)}
+ Object.values(M).filter(x=>own(x.id)!=='ok').forEach(x=>{n++;const r=el('div','iss','',box);el('span',null,SI[own(x.id)],r);const d=el('div',null,'',r);el('b',null,nice(x)+' – '+SN[own(x.id)],d);const nt=NS[x.id];if(nt&&(nt.note||nt.until))el('div','m',[nt.note,nt.until&&'⏱ '+nt.until].filter(Boolean).join(' · '),d)});
+ if(!n)el('div','iss','✅ All systems normal – every block is energised.',box);
+ if(off&&n)el('div','iss','⚠️ '+off+' of '+Object.keys(M).length+' blocks currently without power.',box);
+ deptView();engView();if(!$('sheet').hidden)openSheet(true)}
+function deptView(){const c=$('dcard');c.textContent='';if(!mine||!M[mine]){el('div','card','👆 Pick your department above to see your power status.',c);return}
+ const n=M[mine],s=st(mine),o=own(mine);let cls,em,h,sub='';
+ if(s.on){cls='ok';em='✅';h='Power available'}
+ else if(s.cause==='src'){cls='idle';em='⛔';h=CFG.src==='off'?'No power – no supply selected':'Not in use';sub=CFG.src==='off'?'':'Factory is running on '+SRC[CFG.src]}
+ else{const cn=M[s.cause],co=own(s.cause);cls=co==='maint'?'maint':'off';em=co==='maint'?'🛠️':'⛔';h=co==='maint'?'Power off – planned maintenance':'No power';sub=(s.cause===mine?'Problem at your block':'Cause: '+nice(cn)+' ('+SN[co]+')')}
+ const b=el('div','big '+cls,'',c);el('div','e',em,b);el('h2',null,IC[mine]+' '+nice(n),b);el('h2',null,h,b);if(sub)el('p',null,sub,b);
+ const note=[s.cause&&M[s.cause]?NS[s.cause]:null,NS[mine]].filter(Boolean);note.forEach(x=>{if(x.note)el('p',null,'📝 '+x.note,b);if(x.until)el('p',null,'⏱ Expected: '+x.until,b)});
+ const card=el('div','card','',c);el('b',null,'🔗 Your individual power supply path',card);const ch=el('div','chain','',card);
+ const path=[];for(let i=mine;i;i=M[i].p)path.unshift(i);
+ path.forEach((id,i)=>{if(i)el('span',null,'➜',ch);const o2=own(id);el('span','chip '+(o2==='fault'?'bad':o2==='maint'?'maint':st(id).on?'':'dead'),IC[id]+' '+nice(M[id]),ch)});
+ const mi=el('div','card','',c);el('small','m','Questions? Contact the Engineering Department. Planned outages and updates are posted here by Engineering.',mi)}
+function engView(){const b=$('engbody');if(b.dataset.busy)return;b.textContent='';
+ if(!canEdit){el('div','card','🔒 Only Engineering (editors) can change the status. You can view everything on the other tabs.',b);return}
+ if(!db)el('div','ann','📴 Preview mode – changes are NOT shared (open from the published link while signed in).',b);
+ const c1=el('div','card','',b);el('b',null,'🔌 Supply source',c1);const r=el('div','row','',c1);
+ Object.entries(SRC).forEach(([k,v])=>{const x=el('button',(CFG.src||'util')===k?'on':'',({util:'🏭 ',g1:'🔋 ',g2:'🔋 ',off:'⛔ '})[k]+v,r);x.onclick=()=>saveCfg({src:k})});
+ const c2=el('div','card','',b);el('b',null,'📢 Announcement to all departments',c2);const ta=el('textarea',null,'',c2);ta.rows=3;ta.value=CFG.ann||'';ta.placeholder='e.g. Planned shutdown of Charcoal 02 on Sat 8am–12pm';ta.dataset.keep=1;
+ const r2=el('div','row','',c2);const p=el('button','pri','📢 Publish',r2);p.onclick=()=>saveCfg({ann:ta.value.trim()});const cl=el('button',null,'🧽 Clear',r2);cl.onclick=()=>saveCfg({ann:''});
+ const c3=el('div','card','',b);el('b',null,'🛠️ Block status (quick set)',c3);
+ Object.values(M).forEach(n=>{const r=el('div','lr','',c3);el('span',null,IC[n.id]+' '+nice(n),r);const s=el('select',null,'',r);['ok','maint','fault'].forEach(k=>{const o=el('option',null,SI[k]+' '+SN[k],s);o.value=k});s.value=own(n.id);s.onchange=()=>{b.dataset.busy=1;saveNode(n.id,s.value,(NS[n.id]||{}).note,(NS[n.id]||{}).until).then(()=>{delete b.dataset.busy;engView()})}});
+ const rs=el('button',null,'🧹 Reset all blocks to normal',c3);rs.style.marginTop='10px';rs.onclick=async()=>{for(const id of Object.keys(NS))await saveNode(id,'ok','','')}}
+// ---- sheet
+function openSheet(keep){const n=M[sel];if(!n)return;const sh=$('sheet');if(keep&&sh.querySelector('input:focus,textarea:focus'))return;sh.hidden=false;sh.textContent='';
+ const x=el('button','x','✖',sh);x.onclick=()=>{sh.hidden=true;sel=null;render()};
+ el('h3',null,IC[n.id]+' '+n.t,sh);const s=st(n.id),o=own(n.id);
+ el('p',null,(s.on?'⚡ Energised':o!=='ok'?SI[o]+' '+SN[o]:'⛔ No power')+(n.p?' · fed from '+nice(M[n.p]):' · utility supply'),sh);
+ if(n.l.length)el('p',null,n.l.join(' · '),sh);
+ const kids=Object.values(M).filter(k=>k.p===n.id).map(nice);el('p',null,'➡️ Separate outgoing feeders: '+(kids.join(', ')||'—'),sh);
+ const nt=NS[n.id];if(nt&&nt.note)el('p',null,'📝 '+nt.note,sh);if(nt&&nt.until)el('p',null,'⏱ Expected: '+nt.until,sh);
+ const my=el('button',null,'🏭 Show as my department',sh);my.onclick=()=>{setMine(n.id);setView('dept');sh.hidden=true};
+ if(canEdit){const r=el('div','row','',sh);let cur=o;const bs={};
+  ['ok','maint','fault'].forEach(k=>{const b=el('button',cur===k?'on':'',SI[k]+' '+SN[k],r);bs[k]=b;b.onclick=()=>{cur=k;Object.entries(bs).forEach(([kk,bb])=>bb.className=kk===k?'on':'')}});
+  const note=el('input',null,'',sh);note.placeholder='📝 Note (cause / work being done)';note.value=(nt&&nt.note)||'';note.style.marginTop='6px';
+  const un=el('input',null,'',sh);un.placeholder='⏱ Expected back (e.g. Sat 12:00)';un.value=(nt&&nt.until)||'';un.style.marginTop='6px';
+  const sv=el('button','pri','💾 Save & notify all departments',sh);sv.style.cssText='width:100%;margin-top:10px';sv.onclick=async()=>{await saveNode(n.id,cur,note.value.trim(),un.value.trim());sh.hidden=true;sel=null;render()}}}
+// ---- data
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(t._t);t._t=setTimeout(()=>t.style.display='none',2600)};
+async function saveNode(id,s,note,until){note=note||'';until=until||'';
+ if(!db){if(s==='ok'&&!note&&!until)delete NS[id];else NS[id]={s,note,until};render();return}
+ try{const r=db.doc('nodes/'+id);if(s==='ok'&&!note&&!until)await r.delete();else await r.set({s,note,until,at:Date.now()});await touch();toast('✅ Saved – everyone sees it now')}catch(e){toast('⚠️ '+(e&&e.message||'Not allowed'))}}
+async function touch(){CFG.at=Date.now();try{await db.doc('config/main').set({src:CFG.src||'util',ann:CFG.ann||'',at:CFG.at})}catch(e){}}
+async function saveCfg(p){Object.assign(CFG,p);CFG.at=Date.now();if(!db){render();return}try{await db.doc('config/main').set({src:CFG.src||'util',ann:CFG.ann||'',at:CFG.at});toast('✅ Published')}catch(e){toast('⚠️ '+(e&&e.message||'Not allowed'))}}
+function setLive(t){$('live').textContent=t}
+async function boot(){let u=null;
+ try{if(window.claude){u=await claude.use('user');hostCanEdit=!!(u&&await u.canEdit());db=await claude.use('db')}}catch(e){}
+ $('engtab').hidden=!!db&&!canEdit;
+ if(!db){setLive('📴 Preview');render();return}
+ const tm=setTimeout(()=>{if(!got)setLive('⚠️ slow connection')},10000);
+ db.collection('nodes').onSnapshot(s=>{got=true;clearTimeout(tm);NS={};s.docs.forEach(d=>NS[d.id]=d.data());setLive('🟢 Live');render()},e=>setLive('⚠️ offline'));
+ db.doc('config/main').onSnapshot(s=>{if(s.exists)CFG=Object.assign({src:'util',ann:''},s.data());render()},()=>{})}
+// ---- admin login and department fault reporting
+const ADMIN_PASSWORD='15997';
+function closeAdminLogin(){$('adminLogin').hidden=true;$('adminPassword').value='';$('adminError').textContent=''}
+function adminLogin(){
+ if($('adminPassword').value!==ADMIN_PASSWORD){$('adminError').textContent='Incorrect password. Please try again.';$('adminPassword').value='';return}
+ if(db&&!hostCanEdit){$('adminError').textContent='This account does not have database editor permission. Ask the site administrator to grant access.';return}
+ adminUnlocked=true;canEdit=true;closeAdminLogin();$('adminOpen').textContent='🔓 Admin';$('engtab').hidden=false;setView('eng');render();toast('✅ Admin login successful')
+}
+$('adminOpen').onclick=()=>{if(adminUnlocked){canEdit=false;adminUnlocked=false;$('engtab').hidden=true;$('adminOpen').textContent='🔐 Admin';if(view==='eng')setView('map');render();toast('Admin logged out');return}$('adminLogin').hidden=false;$('adminPassword').focus()};
+$('adminCancel').onclick=closeAdminLogin;$('adminLoginBtn').onclick=adminLogin;
+$('adminPassword').addEventListener('keydown',e=>{if(e.key==='Enter')adminLogin()});
+const reportDept=$('reportDept');Object.values(M).filter(n=>n.t!=='DB').forEach(n=>{const o=el('option',null,IC[n.id]+' '+nice(n),reportDept);o.value=nice(n)});
+$('sendReport').onclick=()=>{const dept=reportDept.value,type=$('reportType').value,priority=$('reportUrgency').value,details=$('reportDetails').value.trim();if(!dept||!details){toast('Please select a location and enter issue details');return}const msg='FACTORY POWER / MAINTENANCE REPORT\\n'+'Location: '+dept+'\\n'+'Type: '+type+'\\n'+'Priority: '+priority+'\\n'+'Reported by: Factory Power Hub user\\n'+'Details: '+details;window.open('https://wa.me/94773423050?text='+encodeURIComponent(msg),'_blank','noopener')};
+// ---- ui
+function setView(v){view=v;['map','dept','eng'].forEach(k=>$('v-'+k).hidden=k!==v);document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>setView(b.dataset.v));
+const ds=$('dsel');el('option',null,'— select —',ds).value='';Object.values(M).filter(n=>n.t!=='DB').forEach(n=>{const o=el('option',null,IC[n.id]+' '+nice(n),ds);o.value=n.id});
+function setMine(id){mine=id;ds.value=id||'';try{localStorage.setItem('dept',id)}catch(e){}render()}
+ds.onchange=()=>setMine(ds.value);ds.value=mine||'';
+$('zi').onclick=()=>{zoom=Math.min(zoom+.4,3);svg.style.width=(170*zoom)+'%'};$('zo').onclick=()=>{zoom=Math.max(zoom-.4,.6);svg.style.width=(170*zoom)+'%'};
+$('theme').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=dark?'dark':'light';$('theme').textContent=dark?'☀️':'🌙';try{localStorage.setItem('powerTheme',dark?'dark':'light')}catch(e){}};try{const savedTheme=localStorage.getItem('powerTheme');if(savedTheme){document.documentElement.dataset.theme=savedTheme;$('theme').textContent=savedTheme==='dark'?'☀️':'🌙'}}catch(e){}
+$('tv').onclick=()=>{const on=document.body.classList.toggle('tv');setView('map');try{on?document.documentElement.requestFullscreen():document.fullscreenElement&&document.exitFullscreen()}catch(e){}};
+setView('map');render();boot();
+</script></body></html>
